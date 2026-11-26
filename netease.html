@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NetEase Games Internship</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+.back{color:#dfe3ff;text-decoration:none;display:inline-flex;min-height:44px;align-items:center;font-size:15px}
+.back:hover{text-decoration:underline}
+.hero .stats div{background:rgba(255,255,255,.1)}
+.hero .stats span{color:#c9ceff}
+.hero .stats{margin-top:28px}
+.roles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.roles div{background:var(--card);border-radius:8px;padding:18px;border-top:4px solid var(--cobalt2)}
+.roles h3{font-size:19px;margin-bottom:8px}
+.roles p{margin:0;font-size:15px;color:var(--soft)}
+.two{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:24px 48px;align-items:start}
+.scroll{overflow-x:auto}
+.swiss{position:relative;min-width:760px;height:460px}
+.swiss svg{position:absolute;inset:0;width:100%;height:100%}
+.swiss text{font-family:"IBM Plex Sans",sans-serif}
+.note{font-size:14px;color:var(--soft);margin-top:8px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--soft);font-size:14px}
+td:first-child{font-weight:600;white-space:nowrap}
+.steps{list-style:none;padding:0;margin:0;counter-reset:s}
+.steps li{counter-increment:s;position:relative;padding:0 0 18px 48px}
+.steps li::before{content:counter(s);position:absolute;left:0;top:-2px;width:32px;height:32px;border-radius:50%;background:var(--cobalt);color:#fff;display:grid;place-items:center;font-family:"Chakra Petch",sans-serif;font-weight:700}
+.steps b{display:block}
+.prize{display:grid;grid-template-columns:repeat(auto-fit,minmax(8em,1fr));gap:12px;margin-top:16px}
+.prize div{border:1px solid var(--line);border-radius:8px;padding:14px}
+.prize b{display:block;font-family:"Chakra Petch",sans-serif;font-size:28px;color:var(--coral);white-space:nowrap}
+.prize span{font-size:14px;color:var(--soft)}
+.gallery{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:24px;align-items:start}
+figure{margin:0}
+figure img{width:100%;height:auto;border-radius:8px;display:block;border:1px solid var(--line)}
+figcaption{font-size:14px;color:var(--soft);margin-top:8px}
+.nums td,.nums th{text-align:right}.nums td:first-child,.nums th:first-child{text-align:left}
+.nums tr.cut td{background:color-mix(in srgb,var(--coral) 12%,transparent)}
+.nums tr.out td{color:var(--soft)}
+.steps.wide li{max-width:80ch}
+.slots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.slot{background:var(--bg);border-radius:8px;padding:14px;border:1px solid var(--line)}
+.slot h4{margin:0 0 10px;font-size:15px;white-space:nowrap}
+.mrow{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:6px 0;border-top:1px solid var(--line);font-size:14px}
+.mrow span:first-child{color:var(--soft);white-space:nowrap}
+.who{display:flex;flex-wrap:wrap;gap:4px;justify-content:flex-end}
+.who i{font-style:normal;font-size:13px;padding:2px 8px;border-radius:999px;background:color-mix(in srgb,var(--cobalt2) 14%,transparent);white-space:nowrap}
+.who i.me{background:var(--coral);color:#fff;font-weight:600}
+.who i.none{background:transparent;color:var(--soft)}
+.load{display:grid;gap:6px;margin-top:20px;max-width:560px}
+.lr{display:grid;grid-template-columns:5.5em minmax(0,1fr) 2em;gap:10px;align-items:center;font-size:14px}
+.lr div{height:14px;border-radius:3px;background:var(--cobalt2)}
+.lr.me div{background:var(--coral)}
+.lr b{text-align:right}
+@media(max-width:760px){.slots{grid-template-columns:minmax(0,1fr)}}
+.podium{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:20px 0 4px}
+.podium div{border:1px solid var(--line);border-radius:8px;padding:14px;background:var(--bg)}
+.podium .p1{border:2px solid var(--coral)}
+.podium b{display:block;font-family:"Chakra Petch",sans-serif;font-size:26px;color:var(--coral)}
+.podium span{font-size:14px;color:var(--soft)}
+@media(max-width:640px){.podium{grid-template-columns:minmax(0,1fr)}}
+.pending{border:2px dashed var(--coral);border-radius:8px;padding:20px;color:var(--soft)}
+.alt{background:var(--card)}
+.alt .roles div,.alt .prize div{background:var(--bg)}
+@media(max-width:900px){.roles{grid-template-columns:repeat(2,minmax(0,1fr))}.two,.gallery{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.roles{grid-template-columns:minmax(0,1fr)}td:first-child{white-space:normal}}
+</style>
+<style>
+.curve{color:var(--coral);margin-top:8px}.curve svg{width:100%;height:110px;display:block;border-bottom:1px solid var(--line)}.curve span{display:block;font-size:13px;color:var(--soft);margin-top:6px}
+.shots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.shots img{aspect-ratio:360/694;object-fit:cover}
+.tree{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 28px;align-items:center;margin-top:8px}
+.root{background:var(--cobalt);color:#fff;font-family:"Chakra Petch",sans-serif;font-weight:700;font-size:20px;line-height:1.15;padding:18px 20px;border-radius:10px;position:relative}
+.root::after{content:"";position:absolute;right:-28px;top:50%;width:28px;border-top:2px solid var(--cobalt2)}
+.branches{display:grid;gap:10px;border-left:2px solid var(--cobalt2);padding-left:20px}
+.br{display:grid;grid-template-columns:12em minmax(0,1fr);gap:16px;align-items:start;background:var(--card);border-radius:8px;padding:12px 16px;position:relative}
+.br::before{content:"";position:absolute;left:-22px;top:22px;width:20px;border-top:2px solid var(--cobalt2)}
+.br b{font-family:"Chakra Petch",sans-serif;font-size:17px}
+.br ul{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:6px}
+.br li{font-size:14px;background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:3px 10px}
+.br li.key{background:var(--coral);border-color:var(--coral);color:#fff}
+.finds{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px 40px;align-items:start}
+.finds h4{font-family:"Chakra Petch",sans-serif;font-size:19px;margin:0 0 4px}
+.finds p{margin:0 0 16px;font-size:15px}
+small{font-size:13px;color:var(--soft)}
+@media(max-width:760px){.shots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.shots img{aspect-ratio:360/694;object-fit:cover}
+.tree{grid-template-columns:minmax(0,1fr);gap:12px}.root::after{display:none}.branches{border-left:0;padding-left:0}.br::before{display:none}.br{grid-template-columns:minmax(0,1fr);gap:8px}.finds{grid-template-columns:minmax(0,1fr)}}
+.tear{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:8px}
+.tear div{background:var(--bg);border-radius:10px;padding:16px;border:1px solid var(--line);position:relative}
+.tear b{display:block;font-family:"Chakra Petch",sans-serif;font-size:18px;line-height:1.15;margin-bottom:6px}
+.tear p{margin:0;font-size:14px;color:var(--soft)}
+.tear span{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--cobalt);color:#fff;font-weight:700;font-size:14px;margin-bottom:10px}
+.pipe{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:20px 0 0}
+.pipe span{background:var(--cobalt);color:#fff;border-radius:999px;padding:6px 14px;font-size:14px;white-space:nowrap}
+.pipe i{font-style:normal;color:var(--coral);font-weight:700}
+.tiers{display:grid;gap:12px}
+.tier{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:16px;align-items:center;border-radius:10px;padding:16px 18px}
+.tier.hi{background:var(--coral);color:#fff}
+.tier.mid{background:color-mix(in srgb,var(--cobalt2) 16%,transparent)}
+.tier.lo{background:var(--card);color:var(--soft)}
+.tier h4{margin:0;font-family:"Chakra Petch",sans-serif;font-size:19px;line-height:1.1}
+.tier ul{margin:0;padding-left:18px}
+.tier.hi li{color:#fff}
+.echo{border-left:4px solid var(--cobalt2);background:var(--card);border-radius:0 8px 8px 0;padding:16px 18px;margin-top:18px}
+.echo b{display:block;margin-bottom:4px}
+.quote{font-family:"Chakra Petch",sans-serif;font-size:clamp(22px,2.6vw,30px);line-height:1.2;margin:0 0 14px;max-width:34ch}
+@media(max-width:960px){.tear{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.tear{grid-template-columns:minmax(0,1fr)}.tier{grid-template-columns:minmax(0,1fr);gap:8px}}
+</style>
+</head>
+<body>
+
+
+<nav>
+  <div class="wrap">
+    <b><a href="index.html" style="text-decoration:none;opacity:1">Jing (James) Zhang</a></b>
+    <div><a href="index.html#work">Work</a><a href="#teardown">Teardown</a><a href="#benchmark">Benchmarks</a><a href="#social">Social data</a><a href="index.html#contact">Contact</a></div>
+  </div>
+</nav>
+
+<header class="hero band">
+  <div class="wrap">
+    <a class="back" href="index.html#netease">← All work</a>
+    <h1>NetEase Games: esports content and operations</h1>
+    <p>A remote internship researching games and esports content for NetEase, one of China's largest game companies. Most of my work was independent research: breaking down games, tracking esports content performance, and reporting what I found to the team.</p>
+    <div class="meta"><span class="chip hot">Esports Content & Operations Intern</span><span class="chip">Apr – Aug 2025</span><span class="chip">Remote</span></div>
+    <div class="stats">
+      <div><b>30 hrs</b><span>on one game teardown</span></div>
+      <div><b>7 pages</b><span>3,000-word report</span></div>
+      <div><b>3</b><span>mini-games benchmarked</span></div>
+      <div><b>4 wks</b><span>esports social tracking</span></div>
+      <div><b>20+</b><span>team review sessions</span></div>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="band" id="teardown">
+  <div class="wrap">
+    <h2>Game teardown: <i>Three Kingdoms Fantasy Land 2</i></h2>
+    <p class="lede">NetEase was watching mobile games and WeChat mini-games closely. I tore down this turn-based strategy card game from Lingxi Games, a competitor, which launched on May 16, 2025, a few weeks into my internship. About 30 hours of play over 8 weeks became a 7-page, 3,000-word report with a teardown map and 10 annotated screenshots.</p>
+    <div class="tree">
+      <div class="root">Three Kingdoms<br>Fantasy Land 2</div>
+      <div class="branches">
+        <div class="br"><b>Heroes & cards</b><ul><li>Classification: rarity, class, faction</li><li>Progression: level, awakening, gear and relics, breakthrough</li><li class="key">Resonance and inheritance systems</li></ul></div>
+        <div class="br"><b>Combat</b><ul><li>3×3 grid, turn-based</li><li>Position and class</li><li>Speed-based turn order</li><li>Shared morale meter</li></ul></div>
+        <div class="br"><b>Materials & currency</b><ul><li>4 progression materials</li><li>Free currency vs. paid currency</li><li>Auto-farming after first clear</li></ul></div>
+        <div class="br"><b>Battle-pass-style systems</b><ul><li>Daily merit pass</li><li>Beacon Tower pass</li><li>Login-only event pass</li></ul></div>
+      </div>
+    </div>
+    <p class="note">My teardown map from the report, translated from Chinese.</p>
+
+    <h3 style="font-size:24px;margin:40px 0 16px">What the teardown found</h3>
+    <div class="finds">
+      <figure class="fw"><img src="img/ne-resonance.jpg" alt="Resonance screen: six main heroes at level 35 and awakening stage 5, with 22 other heroes synced to the same level" loading="lazy"><figcaption>Resonance: 22 benched heroes automatically match the main team's level 35.</figcaption></figure>
+      <div>
+        <h4>Switching heroes is cheap</h4>
+        <p><b>Resonance</b> syncs every benched hero to the weakest of your six main heroes, so new players never fear upgrading the "wrong" hero. <b>Inheritance</b> moves a hero's level, awakening and gear to a new hero with no loss, and dismantled gear refunds everything spent on it.</p>
+        <h4>Duplicates are where the money is</h4>
+        <p>Pulling the same hero again turns it into soul stones that upgrade that hero's skills, the game's core reason to keep pulling. Soul stones from free missions work exactly like paid ones, giving low spenders a path too.</p>
+        <h4>Grind is minimized</h4>
+        <p>After clearing a stage once, players can auto-farm it, avoiding the fatigue of replaying the same level.</p>
+      </div>
+      <figure class="fw"><img src="img/ne-combat.jpg" alt="Battle screen: two 3 by 3 grids of heroes, turn order down the right side, morale meter at 50 of 100 and three skill buttons" loading="lazy"><figcaption>Combat: 3×3 grids, turn order at right, shared morale meter at 50/100.</figcaption></figure>
+      <div>
+        <h4>Combat rewards planning</h4>
+        <p>Enemies must break the front row before hitting the back, which nudges players into tank, damage and support rows. Turn order follows speed, and the whole team shares one morale meter (starts at 50 of 100, +10 per turn) that powers ultimates, so speed-up and slow-down skills let players chain combos.</p>
+        <h4>Passes keep players logging in</h4>
+        <p>Several battle-pass-style tracks run at once. One event pass needs only a daily login and pays out premium currency for the current limited banner, raising players' will to pull on it.</p>
+      </div>
+    </div>
+    <div class="echo"><b>The pattern across systems</b>The game makes it cheap to try and switch heroes, then earns from duplicates and limited banners. Players lose little by experimenting, which keeps them pulling.</div>
+  </div>
+</section>
+
+<section class="band alt" id="benchmark">
+  <div class="wrap">
+    <h2>Benchmarking WeChat mini-games</h2>
+    <p class="lede">WeChat mini-games run inside the WeChat app with no download. English titles are my translations. I benchmarked three of them, 10–20 hours each, looking at gameplay trends, market position and relevance to NetEase's competitive and esports plans.</p>
+    <div class="two">
+      <div>
+        <div class="scroll"><table>
+          <thead><tr><th>Title</th><th>Platform</th><th>Time played</th></tr></thead>
+          <tbody>
+            <tr><td><i>Defend the Sunflower</i> <small>(保卫向日葵)</small></td><td>WeChat mini-game</td><td>10–20 hrs</td></tr>
+            <tr><td><i>Fire at the Zombies</i> <small>(向僵尸开炮)</small></td><td>WeChat mini-game</td><td>10–20 hrs</td></tr>
+            <tr><td><i>Tata Adventure Squad</i> <small>(塔塔冒险队)</small></td><td>WeChat mini-game</td><td>10–20 hrs</td></tr>
+          </tbody>
+        </table></div>
+        <h3 style="font-size:22px;margin:20px 0 10px">How they make money</h3>
+        <p>The brief was to work out each game's monetization logic. All three used the same one: difficulty <b>spikes sharply at a few points</b> in the level curve. A free player can get past a spike by retrying 10–20 times and relying on random drops, but most players are likely to pay for a smoother experience instead.</p>
+        <div class="curve" aria-hidden="true"><svg viewBox="0 0 400 120" preserveAspectRatio="none"><polyline points="0,110 60,100 90,96 100,52 130,50 160,46 175,44 185,14 230,12 270,10 290,8 300,4" fill="none" stroke="currentColor" stroke-width="3"/><polyline points="0,110 300,70" fill="none" stroke="#9aa0c0" stroke-width="2" stroke-dasharray="5 6"/></svg><span>Illustrative: difficulty jumps (solid) vs. a free player's steady progress (dashed)</span></div>
+      </div>
+      <div class="shots">
+        <figure><img src="img/mg-sunflower.jpg" alt="Loading screen of Defend the Sunflower: a farmer with a shotgun facing zombies, surrounded by angry vegetables" loading="lazy"></figure>
+        <figure><img src="img/mg-zombies.jpg" alt="Loading screen of Fire at the Zombies: a soldier on a rooftop facing a horde of zombies in a ruined city" loading="lazy"></figure>
+        <figure><img src="img/mg-tata.jpg" alt="Loading screen of Tata Adventure Squad: cartoon animal characters on a beach" loading="lazy"></figure>
+        <figcaption style="grid-column:1/-1">Loading screens of the three games.</figcaption>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="social">
+  <div class="wrap">
+    <h2>What esports fans engage with: VCT CN on Bilibili</h2>
+    <p class="lede">For 4 weeks I logged likes, comments and shares on every post from the official Bilibili account of VCT CN, Valorant's top pro league in China, about 7–12 posts a week, and compared which kinds of content performed best.</p>
+    <div class="two">
+      <div class="tiers">
+        <div class="tier hi"><h4>Strongest</h4><ul><li>Player-centered posts: player birthdays, players' favorite skins</li></ul></div>
+        <div class="tier mid"><h4>Varied</h4><ul><li>Match recaps: engagement rose and fell with how popular the teams were</li></ul></div>
+        <div class="tier lo"><h4>Weakest</h4><ul><li>Event promotion</li><li>Schedule announcements</li></ul></div>
+      </div>
+      <div>
+        <h3 style="font-size:22px;margin-bottom:10px">The takeaway</h3>
+        <p>Fans engage with players as people more than with the league as an organizer. Content built around individual players outperformed official announcements, and recap performance depended on which teams were playing.</p>
+        <div class="echo"><b>Seen later on the broadcast</b>VCT CN's broadcasts later added player-focused segments between maps, such as skin pick rates and players' MBTI types, in line with what the data had shown.</div>
+        <p class="note">I logged every post by hand in Word each day and compared likes, comments and shares across content types.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="hard">
+  <div class="wrap">
+    <h2>What was hard</h2>
+    <div class="roles c2">
+      <div><h3>A genre I didn't know</h3><p>I was new to FPS games and didn't fully understand how Valorant's competitive season was structured, so early on I missed details while tracking content. With help from my lead and teammates I studied the format until my tracking was accurate.</p></div>
+      <div><h3>Too many tasks at once</h3><p>Juggling several data tasks at once, I struggled to prioritize. I started keeping a daily plan and task list, which brought my work back on schedule.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="reporting">
+  <div class="wrap">
+    <div class="two">
+      <div>
+        <h2>Reporting and feedback</h2>
+        <p>I presented my research and recommendations in 20+ small-team review sessions and 5–8 one-on-ones with my manager, and folded the feedback into the ongoing competitive analysis.</p>
+      </div>
+      <div>
+        <h2>What I took away</h2>
+        <p class="quote">A teardown is a way of working you can do on your own.</p>
+        <p>That advice from my manager changed how I work. Before I write or analyze anything now, I first learn the full background: the product, the audience, the market. This portfolio is built the same way.</p>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap"><a href="index.html" style="color:#fff">← Back to all work</a></div></footer>
+</body>
+</html>

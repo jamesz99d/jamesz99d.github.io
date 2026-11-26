@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Overwatch New Year Cup</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+.back{color:#dfe3ff;text-decoration:none;display:inline-flex;min-height:44px;align-items:center;font-size:15px}
+.back:hover{text-decoration:underline}
+.hero .stats div{background:rgba(255,255,255,.1)}
+.hero .stats span{color:#c9ceff}
+.hero .stats{margin-top:28px}
+.roles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.roles div{background:var(--card);border-radius:8px;padding:18px;border-top:4px solid var(--cobalt2)}
+.roles h3{font-size:19px;margin-bottom:8px}
+.roles p{margin:0;font-size:15px;color:var(--soft)}
+.two{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:24px 48px;align-items:start}
+.scroll{overflow-x:auto}
+.swiss{position:relative;min-width:760px;height:460px}
+.swiss svg{position:absolute;inset:0;width:100%;height:100%}
+.swiss text{font-family:"IBM Plex Sans",sans-serif}
+.note{font-size:14px;color:var(--soft);margin-top:8px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--soft);font-size:14px}
+td:first-child{font-weight:600;white-space:nowrap}
+.steps{list-style:none;padding:0;margin:0;counter-reset:s}
+.steps li{counter-increment:s;position:relative;padding:0 0 18px 48px}
+.steps li::before{content:counter(s);position:absolute;left:0;top:-2px;width:32px;height:32px;border-radius:50%;background:var(--cobalt);color:#fff;display:grid;place-items:center;font-family:"Chakra Petch",sans-serif;font-weight:700}
+.steps b{display:block}
+.prize{display:grid;grid-template-columns:repeat(auto-fit,minmax(8em,1fr));gap:12px;margin-top:16px}
+.prize div{border:1px solid var(--line);border-radius:8px;padding:14px}
+.prize b{display:block;font-family:"Chakra Petch",sans-serif;font-size:28px;color:var(--coral);white-space:nowrap}
+.prize span{font-size:14px;color:var(--soft)}
+.gallery{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:24px;align-items:start}
+figure{margin:0}
+figure img{width:100%;height:auto;border-radius:8px;display:block;border:1px solid var(--line)}
+figcaption{font-size:14px;color:var(--soft);margin-top:8px}
+.nums td,.nums th{text-align:right}.nums td:first-child,.nums th:first-child{text-align:left}
+.nums tr.cut td{background:color-mix(in srgb,var(--coral) 12%,transparent)}
+.nums tr.out td{color:var(--soft)}
+.steps.wide li{max-width:80ch}
+.slots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.slot{background:var(--bg);border-radius:8px;padding:14px;border:1px solid var(--line)}
+.slot h4{margin:0 0 10px;font-size:15px;white-space:nowrap}
+.mrow{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:6px 0;border-top:1px solid var(--line);font-size:14px}
+.mrow span:first-child{color:var(--soft);white-space:nowrap}
+.who{display:flex;flex-wrap:wrap;gap:4px;justify-content:flex-end}
+.who i{font-style:normal;font-size:13px;padding:2px 8px;border-radius:999px;background:color-mix(in srgb,var(--cobalt2) 14%,transparent);white-space:nowrap}
+.who i.me{background:var(--coral);color:#fff;font-weight:600}
+.who i.none{background:transparent;color:var(--soft)}
+.load{display:grid;gap:6px;margin-top:20px;max-width:560px}
+.lr{display:grid;grid-template-columns:5.5em minmax(0,1fr) 2em;gap:10px;align-items:center;font-size:14px}
+.lr div{height:14px;border-radius:3px;background:var(--cobalt2)}
+.lr.me div{background:var(--coral)}
+.lr b{text-align:right}
+@media(max-width:760px){.slots{grid-template-columns:minmax(0,1fr)}}
+.podium{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:20px 0 4px}
+.podium div{border:1px solid var(--line);border-radius:8px;padding:14px;background:var(--bg)}
+.podium .p1{border:2px solid var(--coral)}
+.podium b{display:block;font-family:"Chakra Petch",sans-serif;font-size:26px;color:var(--coral)}
+.podium span{font-size:14px;color:var(--soft)}
+@media(max-width:640px){.podium{grid-template-columns:minmax(0,1fr)}}
+.pending{border:2px dashed var(--coral);border-radius:8px;padding:20px;color:var(--soft)}
+.alt{background:var(--card)}
+.alt .roles div,.alt .prize div{background:var(--bg)}
+@media(max-width:900px){.roles{grid-template-columns:repeat(2,minmax(0,1fr))}.two,.gallery{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.roles{grid-template-columns:minmax(0,1fr)}td:first-child{white-space:normal}}
+</style>
+</head>
+<body>
+
+
+<nav>
+  <div class="wrap">
+    <b><a href="index.html" style="text-decoration:none;opacity:1">Jing (James) Zhang</a></b>
+    <div><a href="index.html#work">Work</a><a href="#format">Format</a><a href="#ops">Match ops</a><a href="#broadcast">Broadcast</a><a href="#sponsor">Sponsorship</a><a href="index.html#contact">Contact</a></div>
+  </div>
+</nav>
+
+<header class="hero band">
+  <div class="wrap">
+    <a class="back" href="index.html#nyc">← All work</a>
+    <h1>Overwatch New Year Cup</h1>
+    <p>An independent online Overwatch tournament for overseas Chinese-speaking players, open to teams of every skill level. I joined as Tournament Director and co-organizer, designed the format and schedule, managed the admin team, coordinated broadcast talent, and negotiated sponsorship.</p>
+    <div class="meta"><span class="chip hot">Tournament Director / Co-organizer</span><span class="chip">Dec 2023 – Mar 2024</span><span class="chip">Online · NA servers</span></div>
+    <div class="stats">
+      <div><b>32</b><span>teams</span></div>
+      <div><b>300+</b><span>players</span></div>
+      <div><b>93</b><span>matches</span></div>
+      <div><b>5 wks</b><span>Feb 2 – Mar 9</span></div>
+      <div><b>20</b><span>event staff</span></div>
+      <div><b>450</b><span>Discord members</span></div>
+      <div><b>8</b><span>casters & streamers</span></div>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="band" id="role">
+  <div class="wrap">
+    <h2>What I owned</h2>
+    <p class="lede">I found the event through an ad in a player Discord and joined the organizing team, bringing experience from running the Masters' Tournament a year earlier.</p>
+    <div class="roles">
+      <div><h3>Format & schedule</h3><p>Designed the 32-team Swiss stage into a top-8 playoff and set the match-day calendar.</p></div>
+      <div><h3>Admin team</h3><p>Managed 13 tournament admins and worked as one of them, using a claim-based shift system.</p></div>
+      <div><h3>Broadcast talent</h3><p>Coordinated the streamers and casters who broadcast playoff matches on Bilibili.</p></div>
+      <div><h3>Sponsorship</h3><p>Negotiated the amount and form of an inbound private sponsorship, all of which went to the prize pool.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="format">
+  <div class="wrap">
+    <h2>Format: 32 teams, Swiss stage into a top-8 double elimination</h2>
+    <p class="lede">A non-elimination Swiss stage kept every team, including newer ones, playing through the whole regular stage, while still sorting the field so the strongest eight reached the playoffs.</p>
+    <div class="two">
+      <div>
+        <div class="scroll"><div class="swiss"><svg id="swiss" role="img" aria-label="Swiss stage bracket: 32 teams split by win-loss record over five match days"></svg></div></div>
+        <p class="note">Each column is the field going into that match day, grouped by record; the last column is the final standing, with the top-8 cut. Teams always play opponents with the same record. All match days ran 8:00 PM – 12:30 AM ET.</p>
+      </div>
+      <div>
+        <ol class="steps">
+          <li><b>Round 1: seeded by skill</b>Opponents were paired by each team's average reported rank, so first-round games were competitive.</li>
+          <li><b>Round 2 onward: paired by record</b>1–0 plays 1–0, 1–1 plays 1–1, and so on, so teams settle near their level quickly.</li>
+          <li><b>Top 8 to playoffs</b>After five rounds, teams were ranked by wins, then tiebreakers on Challonge: results among tied teams, Buchholz (strength of schedule), and map differential. Playoffs were double elimination, broadcast live on Bilibili with professional casters.</li>
+          <li><b>Series length grows with stakes</b>Swiss: first to 2 maps. Playoffs: first to 3. Grand Final: first to 4.</li>
+        </ol>
+      </div>
+    </div>
+
+    <h3 style="font-size:22px;margin:36px 0 12px">Final Swiss standings, top 10</h3>
+    <div class="scroll">
+      <table class="nums">
+        <thead><tr><th>Rank</th><th>Record</th><th>Tied-team wins</th><th>Buchholz</th><th>Map diff.</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>5–0</td><td>0</td><td>10.0</td><td>+16</td></tr>
+          <tr><td>2</td><td>4–1</td><td>2</td><td>11.0</td><td>+9</td></tr>
+          <tr><td>3</td><td>4–1</td><td>1</td><td>10.0</td><td>+12</td></tr>
+          <tr><td>4</td><td>4–1</td><td>0</td><td>9.0</td><td>+9</td></tr>
+          <tr><td>5</td><td>4–1</td><td>0</td><td>8.0</td><td>+13</td></tr>
+          <tr><td>6</td><td>4–1</td><td>0</td><td>8.0</td><td>+12</td></tr>
+          <tr class="cut"><td>7</td><td>3–2</td><td>2</td><td>10.0</td><td>+4</td></tr>
+          <tr class="cut"><td>8</td><td>3–2</td><td>2</td><td>10.0</td><td>+1</td></tr>
+          <tr class="out"><td>9</td><td>3–2</td><td>2</td><td>9.0</td><td>+4</td></tr>
+          <tr class="out"><td>10</td><td>3–2</td><td>1</td><td>8.0</td><td>+2</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="podium">
+      <div class="p1"><b>1st</b><span>Swiss 1st seed (5–0). Dropped to the losers bracket, then won the losers final and the Grand Final.</span></div>
+      <div><b>2nd</b><span>Swiss 5th seed. Went unbeaten through the winners bracket.</span></div>
+      <div><b>3rd</b><span>Swiss 3rd seed. Lost the losers final.</span></div>
+    </div>
+    <p class="note">Ten teams finished 3–2 for the last two playoff spots; tiebreakers separated 8th from 9th on Buchholz alone. Source: Challonge. Team names omitted.</p>
+  </div>
+</section>
+
+<section class="band" id="calendar">
+  <div class="wrap">
+    <h2>Calendar</h2>
+    <div class="scroll">
+      <table>
+        <thead><tr><th>When</th><th>Stage</th><th>Notes</th></tr></thead>
+        <tbody>
+          <tr><td>Dec 2023 – Jan 2024</td><td>Planning and promotion</td><td>Format, rulebook, staffing, promotion</td></tr>
+          <tr><td>Jan 17 – 31</td><td>Team registration</td><td>Teams of 5–8 players, sign-up via Discord or WeChat</td></tr>
+          <tr><td>Feb 2, 3, 16, 17, 23</td><td>Swiss stage</td><td>Five rounds, one per match day; a week off Feb 9–10</td></tr>
+          <tr><td>Feb 24</td><td>Playoffs: winners round 1</td><td>Seeds 1v8, 4v5, 3v6, 2v7</td></tr>
+          <tr><td>Mar 1 – 2</td><td>Playoffs: winners semis and final, losers rounds 1–3</td><td>8 matches over two nights</td></tr>
+          <tr><td>Mar 9</td><td>Final day: losers final and Grand Final</td><td>10 PM and midnight ET (Mar 10, 11 AM and 1 PM Beijing time), so viewers in both regions could watch live</td></tr>
+          <tr><td>Mar 2024</td><td>VODs and wrap-up</td><td>Match VODs uploaded by several streamers, about 500–1,000 combined views per match</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="ops">
+  <div class="wrap">
+    <h2>Running 93 matches with a volunteer admin team</h2>
+    <p class="lede">Each Swiss night had 16 matches, so every match needed its own admin and a checklist that worked the same way every time.</p>
+    <div class="two">
+      <div>
+        <h3 style="font-size:22px;margin-bottom:12px">Claim-based shifts</h3>
+        <p>8 core admins claimed matches in the time slots they preferred, normally 1–2 matches each per match day. 5 temporary admins filled gaps on busy nights. I managed the roster and also took matches myself.</p>
+        <h3 style="font-size:22px;margin:24px 0 12px">Per-match checklist</h3>
+        <ol class="steps">
+          <li><b>Before the match</b>Read the rules to both teams.</li>
+          <li><b>Before and during the match</b>The match does not start until every player is in the match Discord channel, the event's main anti-cheat rule. <a href="masters.html#lesson">Why</a></li>
+          <li><b>After each map</b>Record the result and each player's detailed stats.</li>
+          <li><b>After the series</b>Both captains submit the map score and replay codes on Discord.</li>
+        </ol>
+      </div>
+      <div>
+        <h3 style="font-size:22px;margin-bottom:12px">Rulebook highlights</h3>
+        <div class="scroll">
+          <table>
+            <tbody>
+              <tr><td>Rosters</td><td>5–8 players; no transfers after the first match</td></tr>
+              <tr><td>Role lock</td><td>1 tank, 2 damage, 2 support</td></tr>
+              <tr><td>Map picks</td><td>Loser of each map picks next map, side, or server; then the winner picks</td></tr>
+              <tr><td>Pauses</td><td>10 minutes per team per match; both teams confirm before resuming</td></tr>
+              <tr><td>Streaming</td><td>5-minute delay to prevent stream sniping</td></tr>
+              <tr><td>Integrity</td><td>Zero tolerance for cheating; a team with 3 banned accounts is disqualified</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="note">I proofread and revised the rulebook before release. Full rulebook (6 pages, English) available on request.</p>
+      </div>
+    </div>
+
+    <h3 style="font-size:22px;margin:40px 0 6px">Example: admin roster for the final Swiss night, Feb 23</h3>
+    <p class="note" style="margin:0 0 16px">16 matches in three 90-minute slots. Rebuilt from the original sheet with admin names replaced.</p>
+    <div class="slots" id="slots"></div>
+    <div class="load" id="load"></div>
+    <p class="note">On this deciding night, 7 admins covered 15 matches; I took one in every slot. One match was played early, on Thursday at 11 PM ET, by agreement between the teams, and one had no admin listed.</p>
+  </div>
+</section>
+
+<section class="band" id="broadcast">
+  <div class="wrap">
+    <h2>Broadcast: 8 casters streaming on their own channels</h2>
+    <p class="lede">Rather than one official stream, casters broadcast from their own Bilibili and Douyu channels, bringing their existing audiences to the event. I was the point of contact for the casting team.</p>
+    <div class="two">
+      <div>
+        <div class="scroll"><table>
+          <thead><tr><th>Stage</th><th>Broadcast</th></tr></thead>
+          <tbody>
+            <tr><td>Throughout</td><td>6 streamers covering matches live: 5 on Bilibili, 1 on Douyu</td></tr>
+            <tr><td>Losers final</td><td>4 casters</td></tr>
+            <tr><td>Grand Final</td><td>4 casters, including 2 new to the event</td></tr>
+            <tr><td>After the event</td><td>Match VODs uploaded by several streamers on Bilibili, about 500–1,000 combined views per match</td></tr>
+          </tbody>
+        </table></div>
+        <p style="margin-top:16px"><a class="more" href="https://www.bilibili.com/video/BV12z421Q7oE">Watch the final-day VOD on Bilibili →</a></p>
+        <p class="note">Bilibili is China's largest gaming video platform; Douyu is a Chinese game live-streaming platform.</p>
+      </div>
+      <figure><img src="img/nyc-casters.jpg" alt="Viewing guide listing six casters and their Bilibili and Douyu channel numbers" loading="lazy"><figcaption>Viewing guide sent to the community: where to watch each caster live.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="sponsor">
+  <div class="wrap">
+    <h2>Sponsorship and promotion</h2>
+    <div class="two">
+      <div>
+        <p>During promotion, an individual supporter reached out offering to sponsor the event. I negotiated the amount and the form it would take, and the full amount went to prizes. Prizes were awarded as gifts.</p>
+        <div class="prize">
+          <div><b>$450</b><span>Champion</span></div>
+          <div><b>$300</b><span>Runner-up</span></div>
+          <div><b>$200</b><span>Third place</span></div>
+          <div><b>$200</b><span>Individual awards</span></div>
+        </div>
+        <p class="note">$1,150 total, 100% of it in prizes. The prize amounts were raised after the first poster went out.</p>
+      </div>
+      <div>
+        <h3 style="font-size:22px;margin-bottom:12px">Getting 32 teams to sign up</h3>
+        <p>Most sign-ups came from ads posted in Overwatch player Discord servers. The pitch led with the format and the message that <b>anyone can enter, no rank requirement</b>.</p>
+        <p>Also promoted on Bilibili (China's largest gaming video platform), Douyu and Douyin (Chinese live-streaming and short-video platforms) and WeChat.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="incident">
+  <div class="wrap">
+    <h2>The biggest problem: a round-1 match thrown in protest</h2>
+    <p class="lede">Two teams that knew each other gamed the seeding, then blamed us when it backfired. How we handled it set the tone for the rest of the event.</p>
+    <ol class="steps wide">
+      <li><b>What happened</b>Round 1 was seeded by each team's self-reported average rank. One team under-reported its rank to get an easier path; a friendly team over-reported. The two ended up paired in round 1.</li>
+      <li><b>The protest</b>Both teams claimed we had paired them on purpose, knowing they were mismatched, and called it an organizer failure. They then played passively: avoiding fights and conceding objectives on purpose.</li>
+      <li><b>Evidence, not argument</b>We showed both teams the average ranks they had submitted at registration, and the recording of the live draw, proving pairings came only from their own data.</li>
+      <li><b>The ruling</b>Both teams were penalized: ranking dropped one place (a Swiss 1st seed becomes 2nd; winning the final pays and is recognized as runner-up), and any prize money halved. The withheld half was split between the individual awards and the exhibition-mode matches.</li>
+      <li><b>Why that penalty</b>It happened in round 1 of a non-elimination stage, so the damage to other teams' results was small. Disqualification would have been heavier than the harm; a visible penalty still made clear that throwing matches costs you.</li>
+    </ol>
+    <h2 style="margin-top:40px">What I'd do differently</h2>
+    <div class="roles c2">
+      <div><h3>Verify every team's rank at sign-up</h3><p>Self-reported ranks made the round-1 seeding easy to game. Next time, admins would check each player's account; a new account with about 100 hours and no rank would have to submit the player's real main account before the team is seeded.</p></div>
+      <div><h3>Write penalties into the rulebook</h3><p>The rulebook listed possible penalties but not which offense earns which. Spelling out penalties for cases like deliberate throwing would let admins rule faster and make rulings harder to dispute.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="assets">
+  <div class="wrap">
+    <h2>Event materials</h2>
+    <div class="gallery">
+      <figure><img src="img/nyc-poster.jpg" alt="Event poster: registration Jan 17–31, matches Feb 2–24, prize pool, Discord sign-up" loading="lazy"><figcaption>Recruitment poster (Chinese). Personal contact removed.</figcaption></figure>
+      <figure><img src="img/nyc-swiss-cn.jpg" alt="Original Swiss stage chart in Chinese showing five match days" loading="lazy"><figcaption>Original Swiss stage chart shared with teams (Chinese).</figcaption></figure>
+    </div>
+    <div class="gallery" style="margin-top:24px">
+      <figure><img src="img/nyc-teams.jpg" alt="Poster showing all 32 participating teams and their logos" loading="lazy"><figcaption>All 32 teams, announced for opening day, Feb 2.</figcaption></figure>
+      <div style="display:grid;gap:24px">
+        <figure><img src="img/nyc-bracket-cn.jpg" alt="Playoff double-elimination bracket in Chinese, 14 matches over Feb 24, Mar 1 and Mar 2" loading="lazy"><figcaption>Playoff bracket and dates (Chinese), color-coded by match day.</figcaption></figure>
+        <figure><img src="img/nyc-finals.jpg" alt="Final-day poster with casters for the losers final and grand final and match times in Beijing time" loading="lazy"><figcaption>Final-day poster: casters and match times.</figcaption></figure>
+      </div>
+    </div>
+    <p style="margin-top:20px">Brackets on Challonge: <a href="https://challonge.com/zh_CN/minshynewyearcup">Swiss stage</a> · <a href="https://challonge.com/zh_CN/newyearcupplayoff">Playoffs</a></p>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap"><a href="index.html" style="color:#fff">← Back to all work</a></div></footer>
+
+<script>
+{
+const cols=[[[0,0,32]],[[1,0,16],[0,1,16]],[[2,0,8],[1,1,16],[0,2,8]],[[3,0,4],[2,1,12],[1,2,12],[0,3,4]],[[4,0,2],[3,1,8],[2,2,12],[1,3,8],[0,4,2]],[[5,0,1],[4,1,5],[3,2,10],[2,3,10],[1,4,5],[0,5,1]]];
+const days=["Feb 2","Feb 3","Feb 16","Feb 17","Feb 23","Final"];
+const s=document.getElementById('swiss');
+const css=getComputedStyle(document.body);
+const draw=()=>{
+  const W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;
+  const top=56,bot=28,cw=W/cols.length,nw=Math.min(118,cw-28),nh=50;
+  const ink=css.color;
+  const pos=cols.map((c,i)=>c.map((n,j)=>({x:cw*i+cw/2,y:top+(H-top-bot)*(j+.5)/c.length,n})));
+  let g='';
+  pos.forEach((c,i)=>{g+=`<text x="${cw*i+cw/2}" y="20" text-anchor="middle" font-size="14" font-weight="600" fill="${ink}">${i<5?"Match day "+(i+1):"Standings"}</text><text x="${cw*i+cw/2}" y="38" text-anchor="middle" font-size="13" fill="#ff5a3c">${days[i]}</text>`;});
+  for(let i=0;i<pos.length-1;i++)pos[i].forEach(a=>{pos[i+1].forEach(b=>{
+    const [w,l]=a.n,[w2,l2]=b.n;
+    const win=w2===w+1&&l2===l,loss=w2===w&&l2===l+1;
+    if(win||loss){const x1=a.x+nw/2,x2=b.x-nw/2,mx=(x1+x2)/2;g+=`<path d="M${x1},${a.y} C${mx},${a.y} ${mx},${b.y} ${x2},${b.y}" fill="none" stroke="${win?'#2a3bc4':'#9aa0c0'}" stroke-width="2" opacity="${win?.8:.5}"/>`;}
+  });});
+  pos.forEach(c=>c.forEach(p=>{
+    const [w,l,t]=p.n,lead=w>l,trail=l>w;
+    const fill=lead?'#1f2ea8':trail?'#e3e5f2':'#ffffff';
+    const tc=lead?'#ffffff':'#11142b';
+    g+=`<rect x="${p.x-nw/2}" y="${p.y-nh/2}" width="${nw}" height="${nh}" rx="8" fill="${fill}" stroke="#1f2ea8" stroke-width="1.5"/>`;
+    g+=`<text x="${p.x}" y="${p.y-3}" text-anchor="middle" font-size="17" font-weight="700" fill="${tc}" style="font-family:'Chakra Petch',sans-serif">${w}–${l}</text>`;
+    g+=`<text x="${p.x}" y="${p.y+16}" text-anchor="middle" font-size="13" fill="${tc}">${t} teams</text>`;
+  }));
+  const f=pos[5];if(f){const y=(f[2].y+f[3].y)/2-nh/2+4;g+=`<text x="${f[2].x}" y="${H-8}" text-anchor="middle" font-size="13" fill="#ff5a3c">Top 6 + 2 of 10 tied → playoffs</text>`;}
+  s.innerHTML=g;
+};
+const ro=new ResizeObserver(draw);ro.observe(s);
+
+const slots=[["8:00–9:30 PM",[["Me"],["Admin A"],["Admin B","Admin C"],["Admin D"],["Admin E"]]],
+["9:30–11:00 PM",[["Me"],["Admin A"],[],["Admin F"],["Admin D"],["Admin B","Admin C"]]],
+["11:00 PM–12:30 AM",[["Me"],["Admin D"],["Admin F"],["Admin B","Admin D"],["Admin B","Admin A"]]]];
+let k=0;const cnt={};
+document.getElementById('slots').innerHTML=slots.map(([t,ms])=>`<div class="slot"><h4>${t}</h4>${ms.map(a=>{k++;a.forEach(x=>cnt[x]=(cnt[x]||0)+1);return `<div class="mrow"><span>Match ${String(k).padStart(2,'0')}</span><span class="who">${a.length?a.map(x=>`<i class="${x==='Me'?'me':''}">${x}</i>`).join(''):'<i class="none">no admin listed</i>'}</span></div>`}).join('')}</div>`).join('');
+const mx=Math.max(...Object.values(cnt));
+document.getElementById('load').innerHTML='<p class="note" style="margin:0">Matches covered that night</p>'+Object.entries(cnt).sort((a,b)=>b[1]-a[1]).map(([n,c])=>`<div class="lr ${n==='Me'?'me':''}"><span>${n}</span><div style="width:${c/mx*100}%"></div><b>${c}</b></div>`).join('');
+}
+</script>
+</body>
+</html>

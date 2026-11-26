@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Revolution World Cup Challenge</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+.back{color:#dfe3ff;text-decoration:none;display:inline-flex;min-height:44px;align-items:center;font-size:15px}
+.back:hover{text-decoration:underline}
+.hero .stats div{background:rgba(255,255,255,.1)}
+.hero .stats span{color:#c9ceff}
+.hero .stats{margin-top:28px}
+.roles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.roles div{background:var(--card);border-radius:8px;padding:18px;border-top:4px solid var(--cobalt2)}
+.roles h3{font-size:19px;margin-bottom:8px}
+.roles p{margin:0;font-size:15px;color:var(--soft)}
+.two{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:24px 48px;align-items:start}
+.scroll{overflow-x:auto}
+.swiss{position:relative;min-width:760px;height:460px}
+.swiss svg{position:absolute;inset:0;width:100%;height:100%}
+.swiss text{font-family:"IBM Plex Sans",sans-serif}
+.note{font-size:14px;color:var(--soft);margin-top:8px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--soft);font-size:14px}
+td:first-child{font-weight:600;white-space:nowrap}
+.steps{list-style:none;padding:0;margin:0;counter-reset:s}
+.steps li{counter-increment:s;position:relative;padding:0 0 18px 48px}
+.steps li::before{content:counter(s);position:absolute;left:0;top:-2px;width:32px;height:32px;border-radius:50%;background:var(--cobalt);color:#fff;display:grid;place-items:center;font-family:"Chakra Petch",sans-serif;font-weight:700}
+.steps b{display:block}
+.prize{display:grid;grid-template-columns:repeat(auto-fit,minmax(8em,1fr));gap:12px;margin-top:16px}
+.prize div{border:1px solid var(--line);border-radius:8px;padding:14px}
+.prize b{display:block;font-family:"Chakra Petch",sans-serif;font-size:28px;color:var(--coral);white-space:nowrap}
+.prize span{font-size:14px;color:var(--soft)}
+.gallery{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:24px;align-items:start}
+figure{margin:0}
+figure img{width:100%;height:auto;border-radius:8px;display:block;border:1px solid var(--line)}
+figcaption{font-size:14px;color:var(--soft);margin-top:8px}
+.nums td,.nums th{text-align:right}.nums td:first-child,.nums th:first-child{text-align:left}
+.nums tr.cut td{background:color-mix(in srgb,var(--coral) 12%,transparent)}
+.nums tr.out td{color:var(--soft)}
+.steps.wide li{max-width:80ch}
+.slots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.slot{background:var(--bg);border-radius:8px;padding:14px;border:1px solid var(--line)}
+.slot h4{margin:0 0 10px;font-size:15px;white-space:nowrap}
+.mrow{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:6px 0;border-top:1px solid var(--line);font-size:14px}
+.mrow span:first-child{color:var(--soft);white-space:nowrap}
+.who{display:flex;flex-wrap:wrap;gap:4px;justify-content:flex-end}
+.who i{font-style:normal;font-size:13px;padding:2px 8px;border-radius:999px;background:color-mix(in srgb,var(--cobalt2) 14%,transparent);white-space:nowrap}
+.who i.me{background:var(--coral);color:#fff;font-weight:600}
+.who i.none{background:transparent;color:var(--soft)}
+.load{display:grid;gap:6px;margin-top:20px;max-width:560px}
+.lr{display:grid;grid-template-columns:5.5em minmax(0,1fr) 2em;gap:10px;align-items:center;font-size:14px}
+.lr div{height:14px;border-radius:3px;background:var(--cobalt2)}
+.lr.me div{background:var(--coral)}
+.lr b{text-align:right}
+@media(max-width:760px){.slots{grid-template-columns:minmax(0,1fr)}}
+.podium{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:20px 0 4px}
+.podium div{border:1px solid var(--line);border-radius:8px;padding:14px;background:var(--bg)}
+.podium .p1{border:2px solid var(--coral)}
+.podium b{display:block;font-family:"Chakra Petch",sans-serif;font-size:26px;color:var(--coral)}
+.podium span{font-size:14px;color:var(--soft)}
+@media(max-width:640px){.podium{grid-template-columns:minmax(0,1fr)}}
+.pending{border:2px dashed var(--coral);border-radius:8px;padding:20px;color:var(--soft)}
+.alt{background:var(--card)}
+.alt .roles div,.alt .prize div{background:var(--bg)}
+@media(max-width:900px){.roles{grid-template-columns:repeat(2,minmax(0,1fr))}.two,.gallery{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.roles{grid-template-columns:minmax(0,1fr)}td:first-child{white-space:normal}}
+</style>
+<style>
+.funnel{display:grid;gap:8px}
+.fr{display:grid;grid-template-columns:minmax(0,1fr) 5.5em;gap:12px;align-items:center}
+.fbar{position:relative;height:52px}
+.fbar div{height:100%;border-radius:6px;background:var(--cobalt2);min-width:6px}
+.fr.last .fbar div{background:var(--coral)}
+.fbar span{position:absolute;left:12px;top:50%;transform:translateY(-50%);font-size:15px;font-weight:600;color:#fff;white-space:nowrap}
+.fbar span.out{color:var(--ink)}
+.fr b{font-family:"Chakra Petch",sans-serif;font-size:24px;text-align:right;white-space:nowrap}
+.rate{font-size:13px;color:var(--soft);padding-left:12px;margin:-4px 0 0}
+.map4{display:grid;gap:10px}
+.m4{display:grid;grid-template-columns:minmax(0,1fr) 36px minmax(0,1fr);align-items:stretch}
+.m4>div{border-radius:8px;padding:12px 16px}
+.m4 .c{background:var(--card)}
+.m4 .r{background:var(--cobalt);color:#fff}
+.m4 .r small{color:#c9ceff}
+.m4 b{display:block;font-family:"Chakra Petch",sans-serif;font-size:17px}
+.m4 small{font-size:14px;color:var(--soft)}
+.m4 .ar{display:grid;place-items:center;color:var(--coral);font-weight:700;font-size:22px}
+.phases{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;counter-reset:p}
+.phases div{border-top:4px solid var(--cobalt2);background:var(--card);border-radius:0 0 8px 8px;padding:14px}
+.phases b{display:block;font-family:"Chakra Petch",sans-serif;font-size:18px}
+.phases em{display:block;font-style:normal;color:var(--coral);font-size:14px;margin:2px 0 8px;white-space:nowrap}
+.phases p{margin:0;font-size:14px;color:var(--soft)}
+.gapnums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.gapnums div{border:1px solid var(--line);border-radius:8px;padding:14px;background:var(--bg)}
+.gapnums.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.gapnums b{display:block;font-family:"Chakra Petch",sans-serif;font-size:30px;white-space:nowrap}
+.gapnums span{font-size:14px;color:var(--soft)}
+@media(max-width:860px){.phases{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.gapnums.g2{grid-template-columns:minmax(0,1fr)}.m4{grid-template-columns:minmax(0,1fr)}.m4 .ar{transform:rotate(90deg);height:28px}.phases,.gapnums{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+
+
+<nav>
+  <div class="wrap">
+    <b><a href="index.html" style="text-decoration:none;opacity:1">Jing (James) Zhang</a></b>
+    <div><a href="index.html#work">Work</a><a href="#problem">Problem</a><a href="#plan">Plan</a><a href="#funnel">Funnel</a><a href="index.html#contact">Contact</a></div>
+  </div>
+</nav>
+
+<header class="hero band">
+  <div class="wrap">
+    <a class="back" href="index.html#rev">← All work</a>
+    <h1>Turning World Cup interest into Revolution fans</h1>
+    <p>As part of Hult's course Applied Consulting & Data Analytics with the New England Revolution (MGT-6080), the club set us a business challenge: how can the club turn the 2026 FIFA World Cup, with seven matches at its home stadium, into lasting fans and revenue? Our team's plan won first place out of 8 teams, judged by three members of the club's management. I gathered research for the deck and built its fan-conversion projection.</p>
+    <div class="meta"><span class="chip hot">1st of 8 teams</span><span class="chip">May 2026</span><span class="chip">Hult course MGT-6080</span></div>
+    <div class="stats">
+      <div><b>1st</b><span>of 8 teams</span></div>
+      <div><b>3</b><span>club executives judging</span></div>
+      <div><b>4</b><span>recommendations</span></div>
+      <div><b>100k → 2k</b><span>projected fan funnel</span></div>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="band" id="problem">
+  <div class="wrap">
+    <h2>The problem: attention without loyalty</h2>
+    <p class="lede">The World Cup would bring a once-in-a-generation spike of soccer interest to Greater Boston. The risk was that it would fade without turning into Revolution fans, in a city where the Patriots, Red Sox, Celtics and Bruins already own fans' attention.</p>
+    <div class="two">
+      <div>
+        <h3 style="font-size:22px;margin-bottom:12px">The size of the opportunity</h3>
+        <div class="gapnums g2">
+          <div><b>1.2M+</b><span>international visitors expected in U.S. host cities (FIFA–WTO study)</span></div>
+          <div><b>$17B+</b><span>projected U.S. GDP impact (CBS News)</span></div>
+        </div>
+        <p class="note">I researched and sourced these figures for the deck.</p>
+      </div>
+      <div>
+        <h3 style="font-size:22px;margin-bottom:12px">The club's gap</h3>
+        <div class="gapnums">
+          <div><b>23,301</b><span>average 2025 attendance, excluding the Inter Miami match</span></div>
+          <div><b>~$17M</b><span>revenue gap to the MLS average, mostly in sponsorship</span></div>
+          <div><b>45 km</b><span>from downtown Boston, with no matchday transit</span></div>
+        </div>
+        <p class="note">Sources cited in the deck: Forbes, MLS, Sportico.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="plan">
+  <div class="wrap">
+    <h2>Four reasons fans don't stay, four answers</h2>
+    <p class="lede">We traced fan conversion through four stages, awareness, engagement, trial and retention, and matched each failure point with one recommendation.</p>
+    <div class="map4">
+      <div class="m4"><div class="c"><b>Low emotional relevance</b><small>Nothing ties Boston to the club</small></div><div class="ar">→</div><div class="r"><b>"The Ball Is Missing"</b><small>A giant ball found in the Charles River; the club mascot searches the city for it, with QR clue hunts</small></div></div>
+      <div class="m4"><div class="c"><b>No presence between matches</b><small>Fans drift away outside game days</small></div><div class="ar">→</div><div class="r"><b>Revs World Cup Mode</b><small>Gamified app layer: QR stops at landmarks, country leaderboards, transit credits, rewards</small></div></div>
+      <div class="m4"><div class="c"><b>No reason for a first visit</b><small>Curious fans have no trigger to attend</small></div><div class="ar">→</div><div class="r"><b>"First Match On Us"</b><small>Discounted first ticket with transit bundle, redeemable with a World Cup ticket stub</small></div></div>
+      <div class="m4"><div class="c"><b>Empty-stadium image</b><small>A half-full bowl hurts the fan-culture image</small></div><div class="ar">→</div><div class="r"><b>Scarcity strategy</b><small>Close the upper bowl and release tickets in phases to create density and demand</small></div></div>
+    </div>
+    <h3 style="font-size:22px;margin:36px 0 12px">Rollout</h3>
+    <div class="phases">
+      <div><b>Pre-World Cup</b><em>Q1 – Q2 2026</em><p>Campaign launch, app build, partner onboarding</p></div>
+      <div><b>World Cup activation</b><em>Jun – Jul 2026</em><p>City-wide QR experiences, mascot appearances, live social</p></div>
+      <div><b>Conversion</b><em>Aug – Oct 2026</em><p>First-match redemptions, ticket funnel, scarcity releases</p></div>
+      <div><b>Retention</b><em>2027 onward</em><p>Memberships, recurring events, sponsor renewals</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="funnel">
+  <div class="wrap">
+    <h2>My slide: what success looks like</h2>
+    <p class="lede">I built the deck's scenario projection: how many of the World Cup crowd the plan could turn into repeat Revolution fans. It applies an existing benchmark conversion model to the expected audience; it is a planning scenario, not a forecast from club data.</p>
+    <div class="two">
+      <div class="funnel">
+        <div class="fr"><div class="fbar"><div style="width:100.0%"></div><span style="left:12px">World Cup attendees exposed to the Revolution</span></div><b>100,000</b></div>
+        <p class="rate">↓ 40% move on</p>
+        <div class="fr"><div class="fbar"><div style="width:40.0%"></div><span style="left:12px">Engage with Revolution content</span></div><b>40,000</b></div>
+        <p class="rate">↓ 38% move on</p>
+        <div class="fr"><div class="fbar"><div style="width:15.0%"></div><span class="out" style="left:calc(15.0% + 12px)">Attend an event or watch party</span></div><b>15,000</b></div>
+        <p class="rate">↓ 40% move on</p>
+        <div class="fr"><div class="fbar"><div style="width:6.0%"></div><span class="out" style="left:calc(6.0% + 12px)">Buy a first ticket to a home match</span></div><b>6,000</b></div>
+        <p class="rate">↓ 33% move on</p>
+        <div class="fr last"><div class="fbar"><div style="width:2.2%"></div><span class="out" style="left:calc(2.2% + 12px)">Become repeat attendees</span></div><b>2,000</b></div>
+      </div>
+      <div>
+        <h3 style="font-size:22px;margin-bottom:10px">How to read it</h3>
+        <p>Each stage maps to one recommendation: the campaign and app drive engagement, events and watch parties build connection, "First Match On Us" triggers the first ticket, and retention programs bring fans back.</p>
+        <p>Even a 2% end-to-end conversion would give the club 2,000 new repeat fans from a single summer.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="after">
+  <div class="wrap">
+    <div>
+      <div>
+        <h2>What happened next</h2>
+        <p>In July 2026, the club launched its own "First Match on Us" offer to welcome new fans as the MLS season resumed after the World Cup, the same direction as our third recommendation. The club ran it independently; we don't claim it as our work.</p>
+        <p><a class="more" href="https://nersoccer.deltatre.net/news/new-england-revolution-launch-campaign-to-welcome-new-fans-as-mls-season-returns">Club announcement →</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="lessons">
+  <div class="wrap">
+    <h2>What I took away</h2>
+    <div class="roles c3">
+      <div><h3>Distance is a real barrier</h3><p>For traditional sports, how far the venue is from fans shapes attendance. It's a big part of why the club is pursuing a soccer-specific stadium in Everett, right on Boston's border, instead of staying 45 km away in Foxborough.</p></div>
+      <div><h3>Atmosphere brings fans back</h3><p>Turnout and in-venue energy feed each other: fans return only if their first live visit felt electric. The same holds for esports events.</p></div>
+      <div><h3>Brands need to manage their AI footprint</h3><p>An AI research tool we used, built by a fellow student, claimed the club was losing a $3M Blue Cross Blue Shield sponsorship. When we checked, we found no record of Blue Cross Blue Shield ever sponsoring the club. A prospective sponsor reading that claim might think "if $3M is walking away, my $10K won't help" and never call. In the AI era, clubs and IP owners need to watch what AI says about them.</p></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap"><a href="index.html" style="color:#fff">← Back to all work</a></div></footer>
+</body>
+</html>

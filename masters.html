@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Overwatch Masters' Tournament</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+.back{color:#dfe3ff;text-decoration:none;display:inline-flex;min-height:44px;align-items:center;font-size:15px}
+.back:hover{text-decoration:underline}
+.hero .stats div{background:rgba(255,255,255,.1)}
+.hero .stats span{color:#c9ceff}
+.hero .stats{margin-top:28px}
+.roles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.roles div{background:var(--card);border-radius:8px;padding:18px;border-top:4px solid var(--cobalt2)}
+.roles h3{font-size:19px;margin-bottom:8px}
+.roles p{margin:0;font-size:15px;color:var(--soft)}
+.two{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:24px 48px;align-items:start}
+.scroll{overflow-x:auto}
+.swiss{position:relative;min-width:760px;height:460px}
+.swiss svg{position:absolute;inset:0;width:100%;height:100%}
+.swiss text{font-family:"IBM Plex Sans",sans-serif}
+.note{font-size:14px;color:var(--soft);margin-top:8px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--soft);font-size:14px}
+td:first-child{font-weight:600;white-space:nowrap}
+.steps{list-style:none;padding:0;margin:0;counter-reset:s}
+.steps li{counter-increment:s;position:relative;padding:0 0 18px 48px}
+.steps li::before{content:counter(s);position:absolute;left:0;top:-2px;width:32px;height:32px;border-radius:50%;background:var(--cobalt);color:#fff;display:grid;place-items:center;font-family:"Chakra Petch",sans-serif;font-weight:700}
+.steps b{display:block}
+.prize{display:grid;grid-template-columns:repeat(auto-fit,minmax(8em,1fr));gap:12px;margin-top:16px}
+.prize div{border:1px solid var(--line);border-radius:8px;padding:14px}
+.prize b{display:block;font-family:"Chakra Petch",sans-serif;font-size:28px;color:var(--coral);white-space:nowrap}
+.prize span{font-size:14px;color:var(--soft)}
+.gallery{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:24px;align-items:start}
+figure{margin:0}
+figure img{width:100%;height:auto;border-radius:8px;display:block;border:1px solid var(--line)}
+figcaption{font-size:14px;color:var(--soft);margin-top:8px}
+.nums td,.nums th{text-align:right}.nums td:first-child,.nums th:first-child{text-align:left}
+.nums tr.cut td{background:color-mix(in srgb,var(--coral) 12%,transparent)}
+.nums tr.out td{color:var(--soft)}
+.steps.wide li{max-width:80ch}
+.slots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.slot{background:var(--bg);border-radius:8px;padding:14px;border:1px solid var(--line)}
+.slot h4{margin:0 0 10px;font-size:15px;white-space:nowrap}
+.mrow{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:6px 0;border-top:1px solid var(--line);font-size:14px}
+.mrow span:first-child{color:var(--soft);white-space:nowrap}
+.who{display:flex;flex-wrap:wrap;gap:4px;justify-content:flex-end}
+.who i{font-style:normal;font-size:13px;padding:2px 8px;border-radius:999px;background:color-mix(in srgb,var(--cobalt2) 14%,transparent);white-space:nowrap}
+.who i.me{background:var(--coral);color:#fff;font-weight:600}
+.who i.none{background:transparent;color:var(--soft)}
+.load{display:grid;gap:6px;margin-top:20px;max-width:560px}
+.lr{display:grid;grid-template-columns:5.5em minmax(0,1fr) 2em;gap:10px;align-items:center;font-size:14px}
+.lr div{height:14px;border-radius:3px;background:var(--cobalt2)}
+.lr.me div{background:var(--coral)}
+.lr b{text-align:right}
+@media(max-width:760px){.slots{grid-template-columns:minmax(0,1fr)}}
+.podium{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:20px 0 4px}
+.podium div{border:1px solid var(--line);border-radius:8px;padding:14px;background:var(--bg)}
+.podium .p1{border:2px solid var(--coral)}
+.podium b{display:block;font-family:"Chakra Petch",sans-serif;font-size:26px;color:var(--coral)}
+.podium span{font-size:14px;color:var(--soft)}
+@media(max-width:640px){.podium{grid-template-columns:minmax(0,1fr)}}
+.pending{border:2px dashed var(--coral);border-radius:8px;padding:20px;color:var(--soft)}
+.alt{background:var(--card)}
+.alt .roles div,.alt .prize div{background:var(--bg)}
+@media(max-width:900px){.roles{grid-template-columns:repeat(2,minmax(0,1fr))}.two,.gallery{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.roles{grid-template-columns:minmax(0,1fr)}td:first-child{white-space:normal}}
+</style>
+<style>
+.ba{display:grid;grid-template-columns:minmax(0,1fr) 56px minmax(0,1fr);gap:0;align-items:stretch}
+.ba>div{border-radius:10px;padding:22px}
+.ba .then{background:var(--card);border:1px solid var(--line)}
+.ba .now{background:var(--cobalt);color:#fff}
+.ba .now p,.ba .now li{color:#dfe3ff}
+.ba h3{font-size:21px;margin-bottom:4px}
+.ba small{display:block;font-size:14px;opacity:.8;margin-bottom:12px}
+.ba ul{margin:0;padding-left:18px}.ba li+li{margin-top:6px}
+.arrow{display:grid;place-items:center;font-size:30px;color:var(--coral);font-weight:700}
+.org{display:grid;gap:14px}
+.org .lead{justify-self:center;background:var(--coral);color:#fff;border-radius:10px;padding:14px 22px;text-align:center;max-width:340px}
+.org .lead b{display:block;font-family:"Chakra Petch",sans-serif;font-size:20px}
+.org .lead span{font-size:14px}
+.units{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;position:relative}
+.unit{background:var(--card);border-radius:10px;padding:16px;border-top:4px solid var(--cobalt2)}
+.unit b{font-family:"Chakra Petch",sans-serif;font-size:19px;display:block}
+.dots{display:flex;gap:6px;margin:8px 0}
+.dots i{width:22px;height:22px;border-radius:50%;background:var(--cobalt2);display:block}
+.unit p{margin:0;font-size:15px;color:var(--soft)}
+.sum{display:flex;flex-wrap:wrap;align-items:center;gap:10px;font-family:"Chakra Petch",sans-serif;font-size:clamp(22px,3vw,30px);margin:8px 0 16px}
+.sum span{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:6px 14px;white-space:nowrap}
+.sum .eq{border:0;background:none;padding:0;color:var(--coral)}
+.sum .res{background:var(--cobalt);color:#fff;border-color:var(--cobalt)}
+@media(max-width:760px){.ba{grid-template-columns:minmax(0,1fr)}.arrow{transform:rotate(90deg);height:48px}.units{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+
+
+<nav>
+  <div class="wrap">
+    <b><a href="index.html" style="text-decoration:none;opacity:1">Jing (James) Zhang</a></b>
+    <div><a href="index.html#work">Work</a><a href="#format">Format</a><a href="#team">Team</a><a href="#lesson">Lesson</a><a href="index.html#contact">Contact</a></div>
+  </div>
+</nav>
+
+<header class="hero band">
+  <div class="wrap">
+    <a class="back" href="index.html#masters">← All work</a>
+    <h1>Overwatch Masters' Tournament</h1>
+    <p>My first tournament as lead organizer. Ink Gaming Club, an Overwatch community, asked me to run an event for its members. I designed the format, built and led a 9-person team, and ran it from planning through the final match. What I learned here shaped how I ran the New Year Cup a year later.</p>
+    <div class="meta"><span class="chip hot">Lead Tournament Organizer</span><span class="chip">Jan – Jun 2023</span><span class="chip">Matches May 26 – Jun 11</span><span class="chip">Online</span></div>
+    <div class="stats">
+      <div><b>20 + 4</b><span>teams, Masters + Casual</span></div>
+      <div><b>140+</b><span>players</span></div>
+      <div><b>38</b><span>matches</span></div>
+      <div><b>$2,150</b><span>prize pool</span></div>
+      <div><b>9</b><span>event staff</span></div>
+      <div><b>8,000+</b><span>community members</span></div>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="band" id="format">
+  <div class="wrap">
+    <h2>Format: modeled on the Overwatch League</h2>
+    <p class="lede">I sized the main bracket at 20 teams, the same number as the Overwatch League at the time, so the event felt like a real league to the players who signed up.</p>
+    <div class="two">
+      <div>
+        <p>Every team got a second chance through a double-elimination bracket. In double elimination every team except the champion loses twice, which fixes the match count in advance and made the schedule predictable:</p>
+        <div class="sum"><span>20 teams</span><span class="eq">× 2 − 2</span><span class="eq">=</span><span class="res">38 matches</span></div>
+        <p>Two divisions ran side by side, and each team could enter only one:</p>
+        <ul>
+          <li><b>Masters division</b>: the 20-team competitive bracket, playing for $2,000.</li>
+          <li><b>Casual division</b>: 4 teams playing for fun, sharing $150.</li>
+        </ul>
+      </div>
+      <div>
+        <div class="scroll"><table>
+          <thead><tr><th>When</th><th>Stage</th></tr></thead>
+          <tbody>
+            <tr><td>Jan – May 2023</td><td>Planning, staffing, sponsorship, promotion</td></tr>
+            <tr><td>May 22</td><td>Registration closes</td></tr>
+            <tr><td>May 26 – Jun 11</td><td>Double-elimination matches</td></tr>
+          </tbody>
+        </table></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="team">
+  <div class="wrap">
+    <h2>Building a 9-person team from scratch</h2>
+    <p class="lede">With no existing event team, I split the work into three units and kept planning and final decisions with me.</p>
+    <div class="org">
+      <div class="lead"><b>Me · Lead organizer</b><span>Format, schedule, rules, final calls on disputes</span></div>
+      <div class="units">
+        <div class="unit"><b>Tournament admins</b><div class="dots"><i></i><i></i><i></i><i></i></div><p>Ran match lobbies, checked players' identities, recorded results.</p></div>
+        <div class="unit"><b>Discord & player management</b><div class="dots"><i></i><i></i><i></i></div><p>Handled registration, team questions and match-time coordination.</p></div>
+        <div class="unit"><b>Art</b><div class="dots"><i></i></div><p>Designed the poster and visual assets.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="talent">
+  <div class="wrap">
+    <h2>Sponsorship, players and casters</h2>
+    <div class="roles c3">
+      <div><h3>Sponsorship</h3><p>Secured about $2,000 from Ink Gaming Club and private supporters. Total prize pool: $2,150, with $2,000 for the Masters division and $150 for the Casual division.</p></div>
+      <div><h3>Former pro players</h3><p>The event drew former professional players, who signed up through our public registration link like every other team.</p></div>
+      <div><h3>Casters</h3><p>I reached out to casters directly by message on Bilibili; they volunteered to cast the matches.</p></div>
+    </div>
+    <p class="note" style="margin-top:16px">Promoted on Discord, WeChat and RedNote (Xiaohongshu, a Chinese lifestyle social platform) across a gaming community of 8,000+ members.</p>
+  </div>
+</section>
+
+<section class="band alt" id="lesson">
+  <div class="wrap">
+    <h2>The lesson I carried into the New Year Cup</h2>
+    <p class="lede">Our identity check depended on every player being in the match Discord channel. When one team skipped it, I learned that a rule only works if the match cannot start without it.</p>
+    <div class="ba">
+      <div class="then">
+        <h3>Masters' Tournament</h3><small>2023 · what happened</small>
+        <ul>
+          <li>Rule: all players join the match Discord channel; admins spot-check that each account is played by its owner.</li>
+          <li>One team never joined the channel, and the match went ahead anyway.</li>
+          <li>Their opponent disputed the result. We reviewed the replay together and confirmed the heroes and playstyle matched the players' history before making the result official.</li>
+        </ul>
+      </div>
+      <div class="arrow" aria-hidden="true">→</div>
+      <div class="now">
+        <h3>New Year Cup</h3><small>2024 · what I changed</small>
+        <ul>
+          <li>Matches do not start until every player is in the Discord channel.</li>
+          <li>The rule was repeated to captains several times before and during the event.</li>
+        </ul>
+        <p style="margin:14px 0 0"><a class="more" style="color:#fff" href="nyc.html#ops">See New Year Cup match ops →</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="assets">
+  <div class="wrap">
+    <h2>Event materials</h2>
+    <div class="gallery">
+      <figure><img src="img/masters-poster.jpg" alt="Event poster: Overwatch Tournament, 2,150 US dollar prize pool, Masters and Casual divisions, registration closes May 22 2023, matches May 26 to June 11" loading="lazy"><figcaption>Recruitment poster (Chinese). Sign-up QR codes blurred.</figcaption></figure>
+      <div><p>This poster is the main record I still have from the event.</p><p class="note">Fan event using Overwatch game art. Overwatch is a trademark of Blizzard Entertainment.</p></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap"><a href="index.html" style="color:#fff">← Back to all work</a></div></footer>
+</body>
+</html>

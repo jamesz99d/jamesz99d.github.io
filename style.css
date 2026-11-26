@@ -1,0 +1,81 @@
+/* VOICE everyday-professional: a candidate's case book for game & esports ops hiring managers
+   IDEA a game's level-select map: each project is a stage cleared, the next one is unlocked
+   PICTURE a wide route of stations across the hero band, one per project, last one glowing as "next"
+   COLOUR cobalt #1f2ea8 field, white ground, coral #ff5a3c accent for what matters
+   TYPE Chakra Petch (display, HUD-like) + IBM Plex Sans (text)
+   LAYOUT nav, title across the top of the cobalt band, map full width beneath; cases as wide two-column rows; phone stacks, map turns vertical */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c0f22);--ink:light-dark(#11142b,#eceefe);--soft:light-dark(#555a78,#a9add0);--line:light-dark(#e3e5f2,#262a4a);--card:light-dark(#f5f6fc,#141836);--cobalt:#1f2ea8;--cobalt2:#2a3bc4;--coral:#ff5a3c;--lime:#c8f560}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+h1,h2,h3{font-family:"Chakra Petch","IBM Plex Sans",sans-serif;line-height:1.05;letter-spacing:-.01em;margin:0;text-wrap:balance}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.todo{background:color-mix(in srgb,var(--coral) 18%,transparent);border-bottom:2px dashed var(--coral);padding:0 3px;border-radius:2px}
+.draft{background:var(--coral);color:#fff;font-size:14px;text-align:center;padding:8px 16px}
+nav{position:sticky;top:0;z-index:5;background:var(--cobalt);color:#fff;padding:12px max(5vw,16px)}
+nav .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;justify-content:space-between}
+nav b{font-family:"Chakra Petch",sans-serif;font-size:18px}
+nav div{display:flex;flex-wrap:wrap;gap:4px 20px}
+nav a{text-decoration:none;font-size:15px;opacity:.85;padding:6px 0}
+nav a:hover,nav a:focus-visible{opacity:1;text-decoration:underline}
+.hero{background:var(--cobalt);color:#fff;padding-bottom:24px}
+.hero h1{font-size:clamp(34px,5vw,52px);max-width:16ch}
+.hero p{font-size:17px;max-width:62ch;color:#dfe3ff;margin:16px 0 0}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.chip{border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:4px 12px;font-size:14px;white-space:nowrap}
+.chip.hot{background:var(--coral);border-color:var(--coral)}
+.fig{position:relative;min-height:300px;margin-top:28px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.fig svg text{font-family:"Chakra Petch",sans-serif}
+.fig a{cursor:pointer}
+.fig a:focus-visible circle.ring{stroke:var(--lime);stroke-width:4}
+h2{font-size:clamp(28px,3.6vw,40px);margin-bottom:8px}
+.lede{color:var(--soft);max-width:64ch;margin:0 0 32px}
+.case{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:24px 48px;padding:36px 0;border-top:1px solid var(--line)}
+.case h3{font-size:26px;margin-bottom:10px}
+.tag{display:inline-block;font-size:13px;font-weight:600;color:var(--cobalt2);background:color-mix(in srgb,var(--cobalt2) 12%,transparent);border-radius:4px;padding:2px 8px;margin:0 6px 6px 0}
+:root[data-theme=dark] .tag{color:#aab4ff}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .tag{color:#aab4ff}}
+.tag.next{color:var(--coral);background:color-mix(in srgb,var(--coral) 14%,transparent)}
+.side p{color:var(--soft);font-size:15px;margin:8px 0 0}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 32px}
+.grid h4{margin:0 0 4px;font-size:13px;font-weight:600;color:var(--soft);letter-spacing:.01em}
+.grid p,.grid ul{margin:0}
+.grid ul{padding-left:18px}
+.grid li+li{margin-top:4px}
+.cat{font-size:15px;font-weight:700;color:var(--coral);margin:40px 0 0;padding-bottom:10px;border-bottom:2px solid var(--coral)}
+.cat+.case{border-top:0}
+.stats{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fit,minmax(7em,1fr));gap:12px}
+.stats div{background:var(--card);border-radius:6px;padding:12px 14px}
+.stats b{display:block;font-family:"Chakra Petch",sans-serif;font-size:clamp(24px,3vw,32px);line-height:1.1;white-space:nowrap}
+.stats span{font-size:14px;color:var(--soft)}
+.case.small h3{font-size:22px}
+.result{grid-column:1/-1;background:var(--card);border-left:4px solid var(--coral);padding:14px 18px;border-radius:0 6px 6px 0}
+.skills{background:var(--card)}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 40px}
+.cols h3{font-size:20px;margin-bottom:10px}
+.cols ul{margin:0;padding-left:18px}
+.contact{background:var(--cobalt);color:#fff}
+.contact h2{color:#fff}
+.contact p{color:#dfe3ff;max-width:60ch}
+.links{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:6px;background:#fff;color:var(--cobalt);font-weight:600;text-decoration:none}
+.btn.alt{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.5)}
+.btn:focus-visible{outline:3px solid var(--lime);outline-offset:2px}
+footer{background:var(--cobalt);color:#b9c0ff;font-size:14px;padding:16px max(5vw,16px) 28px;border-top:1px solid rgba(255,255,255,.15)}
+@media(max-width:800px){.case{grid-template-columns:minmax(0,1fr);gap:12px}.cols{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.grid{grid-template-columns:minmax(0,1fr)}.fig{min-height:420px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.pulse{animation:none!important}}
+@keyframes pulse{0%,100%{opacity:.25}50%{opacity:.7}}
+.pulse{animation:pulse 2.4s ease-in-out infinite}
+.more{display:inline-flex;align-items:center;min-height:44px;font-weight:600;color:var(--coral);text-decoration:none}
+.more:hover,.more:focus-visible{text-decoration:underline}
+.thumb{display:block;width:140px;height:auto;margin-top:14px;border-radius:6px;border:1px solid var(--line)}
+.roles.c3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.roles.c2{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:900px){.roles.c3{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.roles.c2{grid-template-columns:minmax(0,1fr)}}
