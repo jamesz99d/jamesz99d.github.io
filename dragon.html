@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dragon Blade Cup</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+.back{color:#dfe3ff;text-decoration:none;display:inline-flex;min-height:44px;align-items:center;font-size:15px}
+.back:hover{text-decoration:underline}
+.hero .stats div{background:rgba(255,255,255,.1)}
+.hero .stats span{color:#c9ceff}
+.hero .stats{margin-top:28px}
+.roles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.roles div{background:var(--card);border-radius:8px;padding:18px;border-top:4px solid var(--cobalt2)}
+.roles h3{font-size:19px;margin-bottom:8px}
+.roles p{margin:0;font-size:15px;color:var(--soft)}
+.two{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:24px 48px;align-items:start}
+.scroll{overflow-x:auto}
+.swiss{position:relative;min-width:760px;height:460px}
+.swiss svg{position:absolute;inset:0;width:100%;height:100%}
+.swiss text{font-family:"IBM Plex Sans",sans-serif}
+.note{font-size:14px;color:var(--soft);margin-top:8px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--soft);font-size:14px}
+td:first-child{font-weight:600;white-space:nowrap}
+.steps{list-style:none;padding:0;margin:0;counter-reset:s}
+.steps li{counter-increment:s;position:relative;padding:0 0 18px 48px}
+.steps li::before{content:counter(s);position:absolute;left:0;top:-2px;width:32px;height:32px;border-radius:50%;background:var(--cobalt);color:#fff;display:grid;place-items:center;font-family:"Chakra Petch",sans-serif;font-weight:700}
+.steps b{display:block}
+.prize{display:grid;grid-template-columns:repeat(auto-fit,minmax(8em,1fr));gap:12px;margin-top:16px}
+.prize div{border:1px solid var(--line);border-radius:8px;padding:14px}
+.prize b{display:block;font-family:"Chakra Petch",sans-serif;font-size:28px;color:var(--coral);white-space:nowrap}
+.prize span{font-size:14px;color:var(--soft)}
+.gallery{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:24px;align-items:start}
+figure{margin:0}
+figure img{width:100%;height:auto;border-radius:8px;display:block;border:1px solid var(--line)}
+figcaption{font-size:14px;color:var(--soft);margin-top:8px}
+.nums td,.nums th{text-align:right}.nums td:first-child,.nums th:first-child{text-align:left}
+.nums tr.cut td{background:color-mix(in srgb,var(--coral) 12%,transparent)}
+.nums tr.out td{color:var(--soft)}
+.steps.wide li{max-width:80ch}
+.slots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.slot{background:var(--bg);border-radius:8px;padding:14px;border:1px solid var(--line)}
+.slot h4{margin:0 0 10px;font-size:15px;white-space:nowrap}
+.mrow{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:6px 0;border-top:1px solid var(--line);font-size:14px}
+.mrow span:first-child{color:var(--soft);white-space:nowrap}
+.who{display:flex;flex-wrap:wrap;gap:4px;justify-content:flex-end}
+.who i{font-style:normal;font-size:13px;padding:2px 8px;border-radius:999px;background:color-mix(in srgb,var(--cobalt2) 14%,transparent);white-space:nowrap}
+.who i.me{background:var(--coral);color:#fff;font-weight:600}
+.who i.none{background:transparent;color:var(--soft)}
+.load{display:grid;gap:6px;margin-top:20px;max-width:560px}
+.lr{display:grid;grid-template-columns:5.5em minmax(0,1fr) 2em;gap:10px;align-items:center;font-size:14px}
+.lr div{height:14px;border-radius:3px;background:var(--cobalt2)}
+.lr.me div{background:var(--coral)}
+.lr b{text-align:right}
+@media(max-width:760px){.slots{grid-template-columns:minmax(0,1fr)}}
+.podium{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:20px 0 4px}
+.podium div{border:1px solid var(--line);border-radius:8px;padding:14px;background:var(--bg)}
+.podium .p1{border:2px solid var(--coral)}
+.podium b{display:block;font-family:"Chakra Petch",sans-serif;font-size:26px;color:var(--coral)}
+.podium span{font-size:14px;color:var(--soft)}
+@media(max-width:640px){.podium{grid-template-columns:minmax(0,1fr)}}
+.pending{border:2px dashed var(--coral);border-radius:8px;padding:20px;color:var(--soft)}
+.alt{background:var(--card)}
+.alt .roles div,.alt .prize div{background:var(--bg)}
+@media(max-width:900px){.roles{grid-template-columns:repeat(2,minmax(0,1fr))}.two,.gallery{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.roles{grid-template-columns:minmax(0,1fr)}td:first-child{white-space:normal}}
+</style>
+<style>
+.runsheet{display:grid;gap:0;border-left:3px solid var(--cobalt2);margin-left:6.5em}
+.rs{display:grid;grid-template-columns:minmax(0,1fr);position:relative;padding:0 0 22px 22px}
+.rs::before{content:"";position:absolute;left:-9px;top:6px;width:15px;height:15px;border-radius:50%;background:var(--bg);border:3px solid var(--cobalt2)}
+.rs.go::before{background:var(--coral);border-color:var(--coral)}
+.rs time{position:absolute;left:-7.6em;top:0;width:6.2em;text-align:right;font-family:"Chakra Petch",sans-serif;font-size:22px;font-weight:700;white-space:nowrap;line-height:1.2}
+.rs.go time{color:var(--coral)}
+.rs b{display:block;font-size:17px}
+.rs p{margin:2px 0 0;font-size:15px;color:var(--soft)}
+.series{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.series div{border-radius:10px;padding:16px;background:var(--card);border-top:4px solid var(--cobalt2)}
+.series div.f{border-top-color:var(--coral)}
+.series b{display:block;font-family:"Chakra Petch",sans-serif;font-size:30px;line-height:1.1}
+.series em{display:block;font-style:normal;font-weight:600;margin:4px 0}
+.series p{margin:0;font-size:14px;color:var(--soft)}
+.seq{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0 4px}
+.seq span{background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:14px;white-space:nowrap}
+.seq span i{font-style:normal;color:var(--coral);font-weight:700;margin-left:6px}
+.seq b{color:var(--coral)}
+.mine{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5em,1fr));gap:8px;margin-top:12px}
+.mine div{border:1px solid var(--line);border-radius:8px;padding:10px 12px;background:var(--bg)}
+.mine div.k{border:2px solid var(--coral)}
+.mine b{display:block;font-family:"Chakra Petch",sans-serif;font-size:18px}
+.mine span{font-size:13px;color:var(--soft)}
+.chk{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.chk li{padding-left:28px;position:relative;font-size:15px}
+.chk li::before{content:"✕";position:absolute;left:0;top:0;color:var(--coral);font-weight:700}
+.chk.ok li::before{content:"✓";color:var(--cobalt2)}
+@media(max-width:700px){.series{grid-template-columns:minmax(0,1fr)}.runsheet{margin-left:0;border-left:0}.rs{padding-left:0}.rs::before{display:none}.rs time{position:static;text-align:left;width:auto;font-size:20px}}
+</style>
+</head>
+<body>
+
+<div class="draft">Draft · text with a dashed coral underline is a placeholder for your own details</div>
+
+<nav>
+  <div class="wrap">
+    <b><a href="index.html" style="text-decoration:none;opacity:1">Jing (James) Zhang</a></b>
+    <div><a href="index.html#work">Work</a><a href="#runsheet">Match run sheet</a><a href="#format">Format</a><a href="#mine">My matches</a><a href="index.html#contact">Contact</a></div>
+  </div>
+</nav>
+
+<header class="hero band">
+  <div class="wrap">
+    <a class="back" href="index.html#dragon">← All work</a>
+    <h1>Dragon Blade Cup: running matches by the book</h1>
+    <p>A North American Overwatch community tournament run by Hammer Cup, a Chinese-community tournament series. I was one of the match admins: I ran 9 of the 20 matches on the main-stage admin roster, including the winners final and the losers final, following the event's written admin playbook from lobby setup to result reporting.</p>
+    <div class="meta"><span class="chip hot">Tournament Admin</span><span class="chip">May 9 – 17, 2026</span><span class="chip">Online · NA servers</span></div>
+    <div class="stats">
+      <div><b>16</b><span>teams</span></div>
+      <div><b>30</b><span>matches, double elimination</span></div>
+      <div><b>9</b><span>matches I admined</span></div>
+      <div><b>¥19,000</b><span>prize pool (about US$2,600)</span></div>
+      <div><b>8 PM PT</b><span>nightly, 11 AM in Beijing</span></div>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="band" id="runsheet">
+  <div class="wrap">
+    <h2>A match night, minute by minute</h2>
+    <p class="lede">Every match followed the same countdown from the admin playbook, so every lobby ran the same way no matter which admin ran it.</p>
+    <div class="two">
+      <div class="runsheet">
+        <div class="rs"><time>T − 60 min</time><b>Contact both captains</b><p>Add them as in-game friends and confirm both teams are ready. The higher seed (set by draw) submits its lineup, spectators, first-map pick and whether it bans first or second.</p></div>
+        <div class="rs"><time>T − 30 min</time><b>Lock lineups and bans</b><p>Share the first map with the lower seed and collect its lineup. Publish both lineups and the ban order; each team then submits its bans in turn, without seeing the other's.</p></div>
+        <div class="rs"><time>T − 20 min</time><b>Build the lobby</b><p>Create the custom game from a fixed checklist of nine settings (competitive preset, pause on disconnect, data center, manual start, PC only and more), name it by match, and set it to invite-only.</p></div>
+        <div class="rs"><time>T − 15 min</time><b>Seat the teams</b><p>Invite casters and both teams, and arrange players in the lobby by role. A team 6 minutes late loses the first map; 15 minutes late loses the match.</p></div>
+        <div class="rs go"><time>Start</time><b>Run each map</b><p>Check ping, disable banned heroes, confirm both captains and the casters are ready, start the game, and post each map result in the match channel.</p></div>
+        <div class="rs"><time>After</time><b>Report and hand off</b><p>The winning captain posts the score and replay code in Discord. The next match starts 10–15 minutes later, so admins line up the next two teams while the current match is still running.</p></div>
+      </div>
+      <div>
+        <h3 style="font-size:22px;margin-bottom:12px">Between maps: the draft</h3>
+        <p>Once bans begin, every map is set up in the same order, each step on a clock:</p>
+        <div class="seq">
+          <span>Loser picks map, side, lineup and ban order<i>120 s</i></span><b>→</b>
+          <span>Winner picks lineup<i>60 s</i></span><b>→</b>
+          <span>Lineups announced</span><b>→</b>
+          <span>First ban<i>60 s</i></span><b>→</b>
+          <span>Second ban<i>60 s</i></span>
+        </div>
+        <p class="note">Pauses: up to 5 per team per map. A pause over 10 minutes, or 15 minutes in total, goes to an admin ruling.</p>
+        <h3 style="font-size:22px;margin:28px 0 12px">Admin mistakes the playbook guards against</h3>
+        <ul class="chk">
+          <li>Lobby not set to competitive mode, or the wrong preset</li>
+          <li>Banning the wrong hero in the lobby settings</li>
+          <li>Changing a setting mid-match, which restarts the game</li>
+          <li>Kicking an outsider and removing a whole team by accident</li>
+        </ul>
+        <h3 style="font-size:22px;margin:28px 0 12px">When players break the rules</h3>
+        <p>For picks over the time limit, players switching roles mid-map or outsiders joining the lobby, the admin pauses the game at once, tells both teams why, reports to the organizers, and proposes a first ruling.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="format">
+  <div class="wrap">
+    <h2>Format: series get longer as stakes rise</h2>
+    <p class="lede">16 teams in a double-elimination bracket, 30 matches from May 9 to 17. Matches started at 8 PM Pacific, 11 AM the next day in Beijing, and were broadcast by Hammer Cup.</p>
+    <div class="series">
+      <div><b>First to 2</b><em>Early rounds, no hero bans</em><p>Winners round 1 and quarterfinals, losers rounds 1–2. First map by random draw or the higher seed's pick.</p></div>
+      <div><b>First to 3</b><em>Later rounds, with hero bans</em><p>From losers round 3 and the winners semifinals onward. Two matches ran in parallel lobbies on the busiest night.</p></div>
+      <div class="f"><b>First to 4</b><em>Grand Final, with hero bans</em><p>Higher seed picks the first map.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="mine">
+  <div class="wrap">
+    <div class="two">
+      <div>
+        <h2>The matches I ran</h2>
+        <p>The main-stage admin roster, May 11–17, split 20 matches among 3 admins. I took 9 of them, the most of anyone, including the winners final and the losers final.</p>
+        <div class="mine"><div><b>M13</b><span>Winners quarterfinal</span></div><div><b>M14</b><span>Winners quarterfinal</span></div><div><b>M17</b><span>Losers round 2</span></div><div><b>M18</b><span>Losers round 2</span></div><div><b>M21</b><span>Losers round 3</span></div><div><b>M23</b><span>Winners semifinal</span></div><div><b>M25</b><span>Losers quarterfinal</span></div><div class=k><b>M27</b><span>Winners final</span></div><div class=k><b>M29</b><span>Losers final</span></div></div>
+        <p class="note">Match numbers follow the official bracket. Finals outlined.</p>
+      </div>
+      <div>
+        <h2>What I took away</h2>
+        <p><span class="todo">One or two lessons from being an admin, in your words</span></p>
+        <p style="margin-top:16px"><a class="more" href="https://liquipedia.net/overwatch/Dragonblade_Cup">Liquipedia page →</a> <a class="more" style="margin-left:16px" href="https://challonge.com/zh_CN/y5trvk8o">Bracket on Challonge →</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="assets">
+  <div class="wrap">
+    <h2>Event materials</h2>
+    <div class="gallery">
+      <figure><img src="img/dragon-poster.jpg" alt="Dragon Blade Cup poster: North American Overwatch community tournament, double elimination, up to 16 teams, prize pool in yuan" loading="lazy"><figcaption>Recruitment poster (Chinese). Sign-up QR code blurred.</figcaption></figure>
+      <div><p>The admin playbook, admin roster and public schedule were shared with staff as working documents and are not public. Details on this page are summarized from them, without room codes or staff names.</p></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap"><a href="index.html" style="color:#fff">← Back to all work</a></div></footer>
+</body>
+</html>
